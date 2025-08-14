@@ -4,7 +4,7 @@
 #  Cache API Full Test Suite (curl)
 
 ```bash
-# set base url for all calls
+# base url for all calls
 export BASE="http://127.0.0.1:8000"
 set -euo pipefail
 
