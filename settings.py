@@ -9,7 +9,7 @@ class CacheConfig(BaseSettings):
     ENABLED: bool = Field(True, description="Enable/disable caching globally")
 
     USE_SEMANTIC_CACHE: bool = Field(True, description="Enable semantic caching")
-    SIMILARITY_THRESHOLD: float = Field(0.92, description="Threshold for semantic match acceptance")
+    SIMILARITY_THRESHOLD: float = Field(0.75, description="Threshold for semantic match acceptance")
 
     DEBUG: bool = Field(False, description="Enable debug endpoints and verbose logging")
 
