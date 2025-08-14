@@ -71,7 +71,7 @@ class CacheWarmRequest(BaseModel):
     mode: str = Field("embed_only", description="'embed_only' or 'full' mode")
 
 
-# --------- Redis Cache Backend ---------
+# --------- Redis Cache ---------
 class RedisCache:
     """Redis backend with compression, metadata, persistence, and utilities."""
     def __init__(self):
@@ -429,7 +429,7 @@ def process_prompt(cache: RedisCache, req: PromptRequest) -> PromptResponse:
                 label=cached.get("label"),
             )
 
-    # Miss → generate fresh (plug real model call )
+    # Miss → generate fresh (plug real model call here - )
     CACHE_MISSES.inc()
     response = f"Answer to: {message}"
     label = classify_prompt(message)
