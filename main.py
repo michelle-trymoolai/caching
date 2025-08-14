@@ -37,7 +37,7 @@ app = FastAPI(title="CacheBot API", version="1.1")
 app.add_middleware(MetricsMiddleware)
 
 cache = RedisCache()
-# Load persisted runtime config (if present) on startup so values survive restarts
+# Load persisted runtime config - on startup so values survive restarts
 cache.load_config()
 
 start_time = time.time()
@@ -168,7 +168,7 @@ def warm_cache(data: CacheWarmRequest):
             cache.set(f"{base_key}:vec", embedding.tolist())
 
         if full_mode:
-            # compute fresh response once, but mark the stored entry as warmed
+            # computing fresh response once, but marking the stored entry as warmed
             resp_text = f"Answer to: {prompt}"
             label = "General.Uncategorized"
             cache.set(base_key, {"prompt": prompt, "response": resp_text, "label": label, "source": "warmed"})
